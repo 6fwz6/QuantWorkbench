@@ -1,4 +1,4 @@
-# QuantWorkbench V8.4.1 · Community Edition
+# QuantWorkbench V8.4.1 
 
 用本地日线做 A 股与场内基金研究。你可以冻结一次回测所用的数据，逐笔查看模拟交易，再用滚动样本外验证（WFA）检查策略在其他时段的表现。工作台使用 Python、Streamlit 和 DuckDB，只做研究与模拟，不连接券商下单。
 
