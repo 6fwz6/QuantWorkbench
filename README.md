@@ -6,24 +6,30 @@
 
 ## 跑通第一次研究
 
-以下命令在 Windows x64、Python 3.12 下使用。在解压后的项目根目录打开 PowerShell，确保当前目录有 `app.py`。请选择普通用户可写、不会自动公开同步的文件夹。
+Windows x64 Release 提供源码包和 Python 便携包。希望不安装 Python 时，下载 `QuantWorkbench-*-Windows-x64-portable.zip` 并完整解压到普通用户可写、不会自动公开同步的文件夹，再双击 `启动工作台.bat`。便携包已包含 Python 3.12 和锁定依赖，启动时不需要安装 Python 或联网安装依赖。保持启动窗口打开即可运行，关闭窗口或按 `Ctrl+C` 可停止服务。
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --only-binary=:all: --no-binary=jsonpath --require-hashes -r requirements-win-py312.lock
-.\.venv\Scripts\python.exe -m pip check
-```
+Release 源码包不含 Python 和依赖；使用源码包时，需预装 Python 3.12 x64，双击同名启动器会自动创建 `.venv` 并联网安装锁定依赖。
 
-锁定的 `jsonpath` 版本从已校验的源码包构建，pip 可能另行下载构建工具。其余依赖使用预编译包。安装时请保持联网，并使用可信的包索引。
+两种包都不包含行情数据库。首次研究时，在工作台的 **数据** 页添加一只股票；行情、成交额及分类信息需要从外部数据源联网获取，请先确认有权使用相应数据源。
 
-第一次研究可以只导入一只股票。下面的例子会联网请求贵州茅台（600519）的不复权和前复权日线、成交额及分类信息。请先确认有权使用相应数据源。选择其他证券时把代码换成六位数字即可。
+如需命令行启动，在项目根目录打开 PowerShell：
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\add_symbol.py 600519
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-打开 [本地工作台](http://127.0.0.1:8501)。如端口已被占用，请使用终端实际打印的本机地址。按 `Ctrl+C` 停止服务。
+锁定的 `jsonpath` 版本从已校验的源码包构建，pip 可能另行下载构建工具。其余依赖使用预编译包。安装时请使用可信的包索引。
+
+## 构建 Windows 便携包（维护者）
+
+在 Windows x64、已安装 Python 3.12 和 PowerShell 的构建机上联网运行：
+
+```powershell
+.\scripts\build_portable_release.ps1 -Version 8.4.1
+```
+
+脚本会校验并下载 Python 官方嵌入式运行时，按锁文件把依赖安装到发行目录，并在 `dist/` 生成便携 ZIP。打包采用明确的源码白名单，不会复制本地 `data/`、`config/`、`reports/` 或虚拟环境。
 
 1. 在 **数据** 页核对证券、起止日、来源和前复权状态。仓库里的示例代码没有附送行情。命令行取数失败时，先看数据源健康面板与下方故障说明。
 2. 进入 **策略实验室 → 单标的深度研究**，选取上一步的证券。检查费用、有效日期和策略参数，点击 **运行回测**。先看样本长度、交易次数和逐笔记录，再读收益曲线。
