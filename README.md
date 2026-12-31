@@ -1,4 +1,4 @@
-# QuantWorkbench V8.4 · Community Edition
+# QuantWorkbench V8.4.1 · Community Edition
 
 用本地日线做 A 股与场内基金研究。你可以冻结一次回测所用的数据，逐笔查看模拟交易，再用滚动样本外验证（WFA）检查策略在其他时段的表现。工作台使用 Python、Streamlit 和 DuckDB，只做研究与模拟，不连接券商下单。
 
@@ -6,15 +6,20 @@
 
 ## 跑通第一次研究
 
-Windows x64 Release 提供源码包和 Python 便携包。希望不安装 Python 时，下载 `QuantWorkbench-*-Windows-x64-portable.zip` 并完整解压到普通用户可写、不会自动公开同步的文件夹，再双击 `启动工作台.bat`。便携包已包含 Python 3.12 和锁定依赖，启动时不需要安装 Python 或联网安装依赖。保持启动窗口打开即可运行，关闭窗口或按 `Ctrl+C` 可停止服务。
+Windows x64 用户可直接下载 [Python 便携包（约 230 MiB）](https://github.com/6fwz6/QuantWorkbench/releases/download/v8.4.1/QuantWorkbench-8.4.1-Windows-x64-portable.zip)，或查看 [V8.4.1 Release 说明](https://github.com/6fwz6/QuantWorkbench/releases/tag/v8.4.1)。把 ZIP 完整解压到普通用户可写、不会自动公开同步的文件夹，再双击 `启动工作台.bat`。便携包已包含 Python 3.12 和锁定依赖，无需预装 Python 或联网安装依赖。保持启动窗口打开即可运行，关闭窗口或按 `Ctrl+C` 可停止服务。
 
 Release 源码包不含 Python 和依赖；使用源码包时，需预装 Python 3.12 x64，双击同名启动器会自动创建 `.venv` 并联网安装锁定依赖。
 
 两种包都不包含行情数据库。首次研究时，在工作台的 **数据** 页添加一只股票；行情、成交额及分类信息需要从外部数据源联网获取，请先确认有权使用相应数据源。
 
-如需命令行启动，在项目根目录打开 PowerShell：
+如需命令行启动，在项目根目录打开 PowerShell。便携包使用 `runtime\python.exe`；源码包使用 `.\.venv\Scripts\python.exe`：
 
 ```powershell
+# 便携包
+.\runtime\python.exe scripts\add_symbol.py 600519
+.\runtime\python.exe -m streamlit run app.py
+
+# 源码包（启动器已创建 .venv 后）
 .\.venv\Scripts\python.exe scripts\add_symbol.py 600519
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
